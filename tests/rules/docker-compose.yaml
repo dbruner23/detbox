@@ -1,0 +1,12 @@
+# A tiny system that checks detbox itself: the order test commands run in, and that crashes are noticed.
+name: detbox-rules
+services:
+  fragile:
+    image: busybox:1.37
+    command: ["sh", "-c", "nc -ll -p 80 -e echo hi & sleep 12; echo about to crash; exit 3"]
+  tester:
+    build: .
+    hostname: tester-host
+    user: nobody
+    environment:
+      GREETING: "hello there"

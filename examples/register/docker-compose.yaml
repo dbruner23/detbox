@@ -1,0 +1,11 @@
+# One value, stored on three servers. Reads and writes succeed when two of the three answer.
+name: detbox-register
+services:
+  replica1: &replica
+    build: ./replica
+  replica2: *replica
+  replica3: *replica
+  client:
+    build: ./client
+    environment:
+      REPAIR: "${REPAIR:-0}" # 0 has the bug, 1 is correct.

@@ -1,0 +1,17 @@
+[project]
+name = "detbox"
+version = "0.1.0"
+description = "Find rare bugs in a docker-compose system by running it in a fully repeatable simulated machine"
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+exclude-newer = "14 days"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["slow: runs real simulated machines in Docker, for several minutes"]
+addopts = "-m 'not slow'"

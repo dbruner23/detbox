@@ -1,0 +1,15 @@
+# The official PostgreSQL image, unchanged, and tests written as shell scripts.
+name: detbox-postgres
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: simulated
+  client:
+    build: .
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: simulated
+      PGCONNECT_TIMEOUT: "2"
+      LOCK: "${LOCK-}" # Empty has the bug. "FOR UPDATE" is correct.
